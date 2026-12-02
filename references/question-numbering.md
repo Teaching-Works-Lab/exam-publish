@@ -43,12 +43,13 @@ const p = task.page("p3");
 // 先打开试卷预览页，等待题号渲染完成
 const snap = await p.evaluate(() => {
   const text = document.body.innerText;
-  const headers = [...text.matchAll(/([一二三四五])\s*(单选题|多选题|判断题|简答题|应用题)\s*\(共(\d+)题，(\d+)分\)/g)];
+  // 标题里的分值常为空（实测「共10题， 分」），不要强制匹配分值，否则 sections 为空、门禁误报 FAIL
+  const headers = [...text.matchAll(/([一二三四五])\s*(单选题|多选题|判断题|简答题|应用题)\s*\(共(\d+)题[^)]*\)/g)];
   const sections = [];
   for (let i=0;i<headers.length;i++){
     const start = headers[i].index + headers[i][0].length;
     const end = i+1<headers.length ? headers[i+1].index : text.length;
-    const numbers = [...text.slice(start,end).matchAll(/^\s*(\d+)\s*（\d+分）/gm)].map(m=>Number(m[1]));
+    const numbers = [...text.slice(start,end).matchAll(/^\s*(\d+)\s*[（(]\d+(?:\.\d+)?分[）)]/gm)].map(m=>Number(m[1]));
     sections.push({type: headers[i][2], numbers});
   }
   return {
