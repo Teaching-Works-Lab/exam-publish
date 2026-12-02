@@ -26,11 +26,12 @@
 |---|---|
 | `SKILL.md` | 主入口：前馈→执行→终检→发布主线、铁律、决策树、与相邻 Skill 分工 |
 | `references/multi-choice-scoring.md` | **最高优先级前馈**：多选四种规则 + 强制对齐三问 + 纸卷文案映射 |
-| `references/feedforward-checklist.md` | Q0–Q11 前馈清单（系统形式、批阅模式、学生可见、发放班级、A/B卷文案、答题纸微调归属等） |
+| `references/feedforward-checklist.md` | Q0–Q12 前馈清单（系统形式、多选给分、批阅模式、学生可见、发放班级、A/B卷文案、题号编号、答题纸微调归属等） |
 | `references/pre-publish-checklist.md` | 发布前逐条可勾选终检单 + 终检结论复述模板 |
 | `references/execution-flow.md` | 执行顺序、三个不可逆提交点（加入试卷 / 发布 / 发通知）与答题纸人工暂停点 ④ |
 | `references/review-modes.md` | 普通批 / 整卷批 / 流水批、多人监考、多人共教一门课的批阅分工 |
 | `references/platform-pitfalls.md` | 平台踩坑：两套系统、`_lx1` 字段、UEditor 重置、显示假象、通知框同名歧义、归类≠编号等 |
+| `references/question-numbering.md` | **题号单一事实源**：归类≠编号、按题型从 1 起是默认、关键词/DOM 靶向、快照采集与修复路径 |
 | `scripts/check_question_numbering.py` / `tests/test_check_question_numbering.py` | **发布前门禁**：题号必须「按题型编号」且每个大题从 1 起；FAIL 禁止发布 |
 
 ## 与相邻 Skill 的分工

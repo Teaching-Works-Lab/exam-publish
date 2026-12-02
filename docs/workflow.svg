@@ -19,7 +19,7 @@
 <g>
 <rect x="40" y="50" width="180" height="66" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
 <text x="130" y="76" class="tt" text-anchor="middle" dominant-baseline="central">1 · 前馈确认</text>
-<text x="130" y="99" class="st" text-anchor="middle" dominant-baseline="central">Q0–Q11 一次性问清</text>
+<text x="130" y="99" class="st" text-anchor="middle" dominant-baseline="central">Q0–Q12 一次性问清</text>
 </g>
 <path d="M224 83 L248 83" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
 

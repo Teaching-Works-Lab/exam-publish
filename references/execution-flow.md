@@ -63,6 +63,8 @@
 - 新试卷在试卷管理里叫"新建试卷<时间戳>"，可在列表重命名；内部 `paperid` 才是稳定标识。
 ### 题号方式硬门禁（发布前必做，2026-12-01 复盘）
 
+> 完整规则、原子操作序列、关键词/DOM 靶向与快照采集命令统一见 `references/question-numbering.md`（单一事实源）；本节只提示它在流程中的位置。
+
 - **默认是错的**：学习通默认「题目序号：连续编号」；即使「题型设置：按题型归类」已勾选，题号仍跨题型连续（单选 1-10、多选 11-15、判断 16-25…）。**归类是展示，编号是序号，两者独立，必须都设对。**
 - **源头设置**：在试卷编辑页点 `.serialNumberMode[value="1"]`（题目序号 → 按题型编号），确认隐藏 `#serialNumberMode` 从 0 变 1，预览各题型题号立刻重置为 1 起；再点「完成」确认。
 - **门禁**：采集预览快照（`numbering_mode` + 各题型 `numbers`），跑 `python3 scripts/check_question_numbering.py --snapshot <快照.json>`，PASS 才允许进入发布终检；FAIL 时禁止发布。测试 `tests/test_check_question_numbering.py` 覆盖连续编号、归类≠编号、跳号/重号。

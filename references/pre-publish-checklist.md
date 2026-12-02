@@ -16,7 +16,7 @@
 - [ ] **A4** 满分正确：页面显示满分 **100.0**，与分值方案总和 100 一致。
 - [ ] **A5** 分值分布已核对：单选 8×2=16、多选 4×2=8、判断 6×1=6、简答 4×10=40、综合 2×15=30，合计 100（分块预览确认）。
 - [ ] **A6** 题目内容终检通过：无前后透题／重复考点；更换过的题（如第14题）已是新题。
-- [ ] **A7（硬门禁）** **题目序号=「按题型编号」**：试卷编辑页隐藏字段 `#serialNumberMode=1`，预览里**每个大题题号都从 1 起**（单选 1..N / 多选 1..M / 判断 1..K / 简答 1.. / 应用 1..）。「按题型归类」只是分块展示，**不等于**按题型编号；两者都设对才算通过。采集快照跑 `python3 scripts/check_question_numbering.py --snapshot <快照.json>` 必须 PASS。若编辑页带 `edit-grouppaper=true`／控件有 `class_checked_disable`，说明卷已发布锁死，按 `chaoxing-ops` I11 复制副本改，**绝不能拿连续编号的旧卷直接发**。
+- [ ] **A7（硬门禁）** **题目序号=「按题型编号」**：试卷编辑页隐藏字段 `#serialNumberMode=1`，预览里**每个大题题号都从 1 起**（单选 1..N / 多选 1..M / 判断 1..K / 简答 1.. / 应用 1..）。「按题型归类」只是分块展示，**不等于**按题型编号；两者都设对才算通过。采集快照跑 `python3 scripts/check_question_numbering.py --snapshot <快照.json>` 必须 PASS（快照采集命令与关键词见 `references/question-numbering.md`）。若编辑页带 `edit-grouppaper=true`／控件有 `class_checked_disable`，说明卷已发布锁死，按 `chaoxing-ops` I11 复制副本改，**绝不能拿连续编号的旧卷直接发**。
 
 ## B. 考试设置
 
