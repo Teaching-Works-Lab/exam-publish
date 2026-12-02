@@ -119,7 +119,7 @@ agent_created: true
     - **原子靶向（实测）**：纸面标题在 `h2 > strong`，本身不可编辑；点 `#cnt .opts a[aria-label="编辑答题纸标题"]` → 弹窗 `.html-editor-dialog` 内 `.ck-editor__editable.ckeditorInstance` → `setData('<h2><strong>...抬头...</strong></h2>')` → 点弹窗「确定」。三个页面的 `h2 strong` 与顶部 `.card-editor-header__name` 会同步更新；刷新后核对无「XX」残留才算完成。
   - **考生信息默认字段（用户明确要求，以后每场必勾）**：院系、专业、班级、姓名之外，**必须补勾「学号」和「座位号」**——系统默认勾选里这两个常漏（学号有时只是独立的填涂区、不算信息栏字段；座位号默认不勾），阅卷识别和按考场排座都靠它们。进入答题纸编辑器先按此清单核对勾选，缺的补上。
   - 考生信息字段的出现顺序由鼠标点选先后决定，补勾后如需调顺序按点选顺序处理。
-  - **最后一步是人工暂停点**：默认字段核对完就停，调用 `await task.handOff()` 把浏览器交还用户，让他自己看布局、自己调主观题答题框/跨栏/第 4 栏空间。**不要自动改 `lineNumber`/`zoneHeight`、不要自动搬题或删 extra、不要自动改注意事项文案。** 用户明确说"你来调"才按 `chaoxing-ops` I12 操作；用户调完说"可以了"再下载并验证 PDF。详见 `references/execution-flow.md` ④。
+  - **最后一步是人工暂停点**：默认字段核对完就停，调用 `await task.handOff()` 把浏览器交还用户，让他自己看布局、自己调主观题答题框/跨栏/第 4 栏空间。**不要自动改 `lineNumber`/`zoneHeight`、不要自动搬题或删 extra、不要自动改注意事项文案。** 用户明确说"你来调"才按 `chaoxing-ops` I12 操作；用户调完说"可以了"再按 `chaoxing-ops` I13「保存→定位检查→下载→pypdf 验证」收尾（中文去空格、先保存后刷新）。详见 `references/execution-flow.md` ④。
 - 批阅：按 Q2 配置批阅教师；多人监考／多人共教一门课的分配见 `references/review-modes.md`。
 - 名单：在答题纸扫描前必须上传完成。
 
