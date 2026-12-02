@@ -24,7 +24,7 @@
 3. **切换**：点 `.serialNumberMode[value="1"]`，确认 `#serialNumberMode` 由 0 → 1，预览各题型题号**立即**重置为 1 起。
 4. **保存**：点「完成」确认创建；回列表再预览一次，防止未保存。
 5. **门禁**：采集快照 → 跑 `scripts/check_question_numbering.py --snapshot <快照.json>` → **PASS 才允许发布**。
-6. **已发布卷**：编辑页带 `edit-grouppaper=true`、控件带 `class_checked_disable`、`changeQuestionSerialNumber()` 直接 return。走 `chaoxing-ops` I11：复制试卷 → 编辑副本 → 按题型编号 → 完成 → 用副本重新发布 → 旧卷／旧考试标注作废 → 新考试重发通知（新考试码）→ 答题纸按 I9 补勾学号+座位号。
+6. **已发布卷**：编辑页带 `edit-grouppaper=true`、控件带 `class_checked_disable`、`changeQuestionSerialNumber()` 直接 return。走 `chaoxing-ops` I11：复制试卷 → 编辑副本 → 按题型编号 → 完成 → 用副本重新发布 → **旧考试直接删除**（不要只改名"作废"就算完——2026-12-01 复盘：同名旧考试留在列表会让学生分不清哪场有效，属"烂考试"）→ 新考试重发通知（新考试码）→ 答题纸按 I9 补勾学号+座位号。
 7. **禁止**：不要在答题纸编辑器找编号开关（I10 已证伪）；不要只改 Word 底稿里的题号（源头开关没变，预览仍是连续号）。
 
 ## 3. 关键词 / 字段地图（找靶向用）
